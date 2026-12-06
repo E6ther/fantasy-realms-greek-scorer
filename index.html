@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>幻想国度 希腊版 计分器</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <h1 class="masthead-title"><span class="title-name">幻想国度</span> <span class="title-context">希腊版 计分器</span></h1>
+        <p class="intro">录入终局效果结算前的手牌和冥界牌。</p>
+      </div>
+      <div id="score-badge" class="score-badge" aria-live="polite" hidden>
+        <span>总分</span>
+        <strong id="total">—</strong>
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="panel player-bar" aria-labelledby="players-title">
+      <h2 id="players-title">玩家</h2>
+      <div id="player-list" class="player-list" role="group" aria-label="切换玩家"></div>
+      <button id="reset-all" class="plain reset-players" type="button" aria-label="重置所有玩家的选牌" disabled>重置</button>
+    </section>
+    <section class="panel library" aria-labelledby="library-title">
+      <div class="panel-heading library-heading">
+        <h2 id="library-title">牌库</h2>
+        <span id="library-count" class="secondary"></span>
+        <button id="library-toggle" class="plain library-toggle" type="button" aria-controls="library-content" aria-expanded="true" aria-label="折叠牌库">折叠</button>
+      </div>
+      <div id="library-content">
+        <div class="filters">
+          <label for="search" class="sr-only">搜索牌名、编号或标签</label>
+          <input id="search" type="search" placeholder="搜索牌名、编号或标签" autocomplete="off">
+          <div id="categories" class="categories" role="group" aria-label="按类别筛选"></div>
+        </div>
+        <p id="loading" class="empty" role="status">正在读取卡牌…</p>
+        <ul id="library" class="card-library" aria-label="卡牌列表"></ul>
+      </div>
+    </section>
+
+    <section class="panel settlement" aria-labelledby="settlement-title">
+      <div class="panel-heading">
+        <h2 id="settlement-title">已选牌效果</h2>
+        <div class="settlement-actions">
+          <button id="resume-selection" class="plain" type="button" hidden>返回选牌</button>
+          <button id="undo" class="plain" type="button" hidden>撤销上一步</button>
+          <button id="reset" class="plain" type="button" aria-label="清空当前玩家的选牌" disabled>清空选牌</button>
+          <button id="finish-selection" class="finish-selection" type="button" disabled>完成选牌</button>
+        </div>
+      </div>
+      <div id="settlement"></div>
+      <p id="selection-status" class="sr-only" role="status"></p>
+      <section class="score-zone" data-drop-zone="hand" aria-labelledby="hand-title">
+        <h3 id="hand-title" class="zone-heading">手牌 <span id="hand-count" class="counter">0 / 7</span></h3>
+        <div id="hand-columns" class="score-head" hidden>
+          <span>卡牌</span><span>基础</span><span>效果</span><span>冥界</span><span>得分</span><span>操作</span>
+        </div>
+        <ul id="hand" class="score-rows" aria-label="手牌计分"></ul>
+      </section>
+      <section class="score-zone score-zone-afterlife" data-drop-zone="afterlife" aria-labelledby="afterlife-title">
+        <h3 id="afterlife-title" class="zone-heading">冥界 <span id="afterlife-count" class="counter">0</span></h3>
+        <div id="afterlife-columns" class="score-head" hidden>
+          <span>卡牌</span><span>基础</span><span>效果</span><span>冥界</span><span>得分</span><span>操作</span>
+        </div>
+        <ul id="afterlife" class="score-rows" aria-label="冥界计分"></ul>
+      </section>
+      <div id="settlement-footer"></div>
+    </section>
+  </main>
+  <footer>
+    <a href="./Fantasy-Realms-Greek_Legend---Rulebook-WEB.pdf" target="_blank" rel="noreferrer">查看规则书 ↗</a>
+  </footer>
+</body>
+</html>

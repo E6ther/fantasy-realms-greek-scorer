@@ -1,0 +1,1040 @@
+[
+  {
+    "category": "神明",
+    "cards": [
+      {
+        "number": 1,
+        "name": "阿波罗",
+        "baseScore": 5,
+        "tags": ["艺术"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「艺术」标签的其他牌，阿波罗加 5 分。"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "name": "阿瑞斯",
+        "baseScore": 7,
+        "tags": ["战士"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「战士」标签的其他牌，阿瑞斯加 7 分。"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "name": "阿尔忒弥斯",
+        "baseScore": 7,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「敌对」标签的怪物，阿尔忒弥斯加 7 分。"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "name": "雅典娜",
+        "baseScore": 4,
+        "tags": ["聪慧", "睿智", "艺术", "战士"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一名与雅典娜至少共享一项标签的存活英雄，雅典娜加 4 分。每名英雄只计一次。"
+          },
+          {
+            "type": "bonus",
+            "description": "在终局添加标签阶段，可选择一名存活英雄，给其添加一项雅典娜拥有且该英雄尚未拥有的标签。"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "name": "德墨忒尔",
+        "baseScore": 5,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「植物」标签的其他牌，德墨忒尔加 5 分。"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "name": "命运三女神",
+        "baseScore": 3,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。这样做时，可以再将另一张手牌弃置到公共弃牌区，声明一种类别或标签，从牌库翻到第一张符合条件的牌并加入手牌，再将其余翻出的牌洗回牌库。"
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "name": "哈迪斯",
+        "baseScore": 3,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "冥界中每有一张其他牌，哈迪斯加 3 分。在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。"
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "name": "赫卡忒",
+        "baseScore": 3,
+        "tags": ["魔法"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「魔法」标签的其他牌，赫卡忒加 9 分。"
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "name": "赫菲斯托斯",
+        "baseScore": 5,
+        "tags": ["艺术"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张物品牌，赫菲斯托斯加 10 分。"
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "name": "赫拉",
+        "baseScore": 6,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每两名存活英雄组成一对，赫拉加 12 分。每名存活英雄最多用于一对。"
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "name": "赫尔墨斯",
+        "baseScore": 5,
+        "tags": ["魔法"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张地区牌，赫尔墨斯加 5 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一名带「敏捷」标签的存活英雄，赫尔墨斯加 5 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一名在冥界的英雄，赫尔墨斯加 5 分。"
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "name": "缪斯",
+        "baseScore": 3,
+        "tags": ["艺术"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「艺术」标签的其他牌，缪斯加 8 分。"
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "name": "珀耳塞福涅",
+        "baseScore": 3,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每配成一组「一张冥界牌与一张带『植物』标签的牌」，珀耳塞福涅加 6 分。双方均排除本牌。同一张牌符合两个条件时，可以同时计入两边。在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。"
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "name": "波塞冬",
+        "baseScore": 5,
+        "tags": ["水生"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「水生」标签的其他牌，波塞冬加 5 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一张怪物牌，波塞冬加 5 分。"
+          }
+        ]
+      },
+      {
+        "number": 15,
+        "name": "宙斯",
+        "baseScore": 8,
+        "tags": ["睿智"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张其他神明牌，宙斯加 4 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一张带「君主」标签的牌，宙斯加 4 分。"
+          }
+        ]
+      },
+      {
+        "number": 0,
+        "promo": true,
+        "name": "狄俄尼索斯",
+        "baseScore": 4,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "在终局处理惩罚清除的阶段，选择一名英雄，清除其全部标签和奖励。"
+          },
+          {
+            "type": "bonus",
+            "description": "选一名既无标签也无奖励的英雄，将该英雄的基础分加到狄俄尼索斯的得分上。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "英雄",
+    "cards": [
+      {
+        "number": 16,
+        "name": "阿喀琉斯",
+        "baseScore": 7,
+        "tags": ["战士", "强壮"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有雅典娜、赫拉、波塞冬或斯堤克斯河中的至少一张牌，阿喀琉斯加 5 分。"
+          }
+        ]
+      },
+      {
+        "number": 17,
+        "name": "阿伽门农",
+        "baseScore": 9,
+        "tags": ["战士", "君主"],
+        "effects": []
+      },
+      {
+        "number": 18,
+        "name": "安德洛墨达",
+        "baseScore": 3,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果同时拥有至少一张任务牌和一张带「敌对」标签的怪物牌，安德洛墨达加 17 分。"
+          }
+        ]
+      },
+      {
+        "number": 19,
+        "name": "阿拉克涅",
+        "baseScore": 3,
+        "tags": ["艺术"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果英雄总数（存活与冥界合计）多于神明总数，阿拉克涅加 10 分。"
+          }
+        ]
+      },
+      {
+        "number": 20,
+        "name": "阿塔兰忒",
+        "baseScore": 12,
+        "tags": ["敏捷"],
+        "effects": []
+      },
+      {
+        "number": 21,
+        "name": "喀耳刻",
+        "baseScore": 14,
+        "tags": ["魔法", "睿智"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "在终局处理惩罚清除的阶段，如果没有带「聪慧」标签的存活英雄，清除其他所有存活英雄的全部标签和奖励。喀耳刻位于冥界时，这项惩罚仍然生效。"
+          }
+        ]
+      },
+      {
+        "number": 22,
+        "name": "赫克托耳",
+        "baseScore": 6,
+        "tags": ["战士", "强壮"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有阿瑞斯、阿波罗或阿尔忒弥斯中的至少一张牌，赫克托耳加 6 分。"
+          }
+        ]
+      },
+      {
+        "number": 23,
+        "name": "海伦",
+        "baseScore": 2,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「战士」标签的牌，海伦加 10 分。"
+          }
+        ]
+      },
+      {
+        "number": 24,
+        "name": "赫拉克勒斯",
+        "baseScore": 12,
+        "tags": ["强壮"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「敌对」标签的怪物，赫拉克勒斯加 5 分。"
+          },
+          {
+            "type": "penalty",
+            "description": "结算本牌的终局惩罚时，如果赫拉克勒斯仍存活，将手牌中的一张其他英雄牌移至冥界。"
+          }
+        ]
+      },
+      {
+        "number": 25,
+        "name": "希波吕忒",
+        "baseScore": 10,
+        "tags": ["君主", "强壮"],
+        "effects": []
+      },
+      {
+        "number": 26,
+        "name": "荷马",
+        "baseScore": 6,
+        "tags": ["艺术"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「战士」标签的牌，荷马加 6 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一张任务牌，荷马加 6 分。"
+          }
+        ]
+      },
+      {
+        "number": 27,
+        "name": "伊阿宋",
+        "baseScore": 4,
+        "tags": ["敏捷"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张任务牌，伊阿宋加 4 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一名其他存活英雄，伊阿宋加 4 分。"
+          }
+        ]
+      },
+      {
+        "number": 28,
+        "name": "美狄亚",
+        "baseScore": 7,
+        "tags": ["聪慧", "魔法"],
+        "effects": []
+      },
+      {
+        "number": 29,
+        "name": "奥德修斯",
+        "baseScore": 4,
+        "tags": ["聪慧", "君主", "战士"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「水生」标签的牌，奥德修斯加 4 分。"
+          }
+        ]
+      },
+      {
+        "number": 30,
+        "name": "俄尔菲斯",
+        "baseScore": 6,
+        "tags": ["艺术"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果俄尔菲斯存活，选择冥界中的一张牌，将该牌的基础分加到俄尔菲斯的得分上。"
+          }
+        ]
+      },
+      {
+        "number": 31,
+        "name": "珀涅罗珀",
+        "baseScore": 5,
+        "tags": ["聪慧", "君主", "艺术"],
+        "effects": []
+      },
+      {
+        "number": 32,
+        "name": "帕耳修斯",
+        "baseScore": 5,
+        "tags": ["敏捷"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有至少一张神明牌，帕耳修斯加 5 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "如果拥有至少一张物品牌，帕耳修斯另加 5 分。"
+          }
+        ]
+      },
+      {
+        "number": 33,
+        "name": "忒修斯",
+        "baseScore": 10,
+        "tags": ["强壮", "敏捷"],
+        "effects": []
+      },
+      {
+        "number": 34,
+        "name": "忒瑞西阿斯",
+        "baseScore": 11,
+        "tags": ["睿智"],
+        "effects": []
+      }
+    ]
+  },
+  {
+    "category": "物品",
+    "cards": [
+      {
+        "number": 35,
+        "name": "不和的金苹果",
+        "baseScore": 25,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "分别统计神明、存活英雄和怪物。每一类从第二张起，每多一张扣 5 分。"
+          }
+        ]
+      },
+      {
+        "number": 36,
+        "name": "阿尔戈号",
+        "baseScore": 0,
+        "tags": ["水生"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "加分等于带「水生」标签的牌数乘以存活英雄数，再乘以 5。牌数包含阿尔戈号本身的「水生」标签。"
+          }
+        ]
+      },
+      {
+        "number": 37,
+        "name": "附魔缰绳",
+        "baseScore": 11,
+        "tags": ["魔法"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在终局处理奖励清除的阶段，可以选择一张怪物牌，清除其惩罚。"
+          }
+        ]
+      },
+      {
+        "number": 38,
+        "name": "丰饶角",
+        "baseScore": 2,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。这样做时，立即从牌库抽两张牌，将这两张牌放入公共弃牌区。这两张牌已满足该回合向公共弃牌区添加牌的要求。"
+          }
+        ]
+      },
+      {
+        "number": 39,
+        "name": "金苹果",
+        "baseScore": 3,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有至少一张任务牌，金苹果加 14 分。"
+          }
+        ]
+      },
+      {
+        "number": 40,
+        "name": "金羊毛",
+        "baseScore": 6,
+        "tags": ["神圣"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果有至少一名存活英雄，且拥有至少一张带「魔法」标签的牌，金羊毛加 12 分。"
+          }
+        ]
+      },
+      {
+        "number": 41,
+        "name": "哈迪斯之盔",
+        "baseScore": 13,
+        "tags": ["魔法"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "终局时，可以使一名原本将被送入冥界的英雄保持存活。"
+          }
+        ]
+      },
+      {
+        "number": 42,
+        "name": "摩吕草",
+        "baseScore": 4,
+        "tags": ["植物", "魔法"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在终局处理奖励清除的阶段，可以清除任意一项卡牌惩罚。"
+          }
+        ]
+      },
+      {
+        "number": 43,
+        "name": "冥界石榴籽",
+        "baseScore": 6,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。"
+          },
+          {
+            "type": "penalty",
+            "description": "终局时，选择手牌中的一张神明牌，将其移至冥界。本牌在冥界时也会触发。"
+          }
+        ]
+      },
+      {
+        "number": 44,
+        "name": "特洛伊木马",
+        "baseScore": 4,
+        "tags": ["战士"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有至少一张带「聪慧」标签的牌，并有至少两名存活英雄，特洛伊木马加 15 分。"
+          }
+        ]
+      },
+      {
+        "number": 45,
+        "name": "飞翼凉鞋",
+        "baseScore": 10,
+        "tags": ["神圣"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果有至少一名存活英雄，且拥有至少两张地区牌，飞翼凉鞋加 15 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "在终局添加标签的阶段，可以选择一名尚无「敏捷」标签的存活英雄，为其添加「敏捷」。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "地区",
+    "cards": [
+      {
+        "number": 46,
+        "name": "达芙妮之溪",
+        "baseScore": 12,
+        "tags": ["水生", "植物"],
+        "effects": []
+      },
+      {
+        "number": 47,
+        "name": "赫斯珀里得斯的花园",
+        "baseScore": 17,
+        "tags": ["植物", "神圣", "魔法"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "如果没有带「敌对」标签的怪物牌，扣 12 分。"
+          }
+        ]
+      },
+      {
+        "number": 48,
+        "name": "食莲者的原野",
+        "baseScore": 23,
+        "tags": ["植物"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "在终局处理惩罚清除的阶段，清除所有存活英雄的全部标签、奖励和惩罚。"
+          }
+        ]
+      },
+      {
+        "number": 49,
+        "name": "奥林匹斯山",
+        "baseScore": 6,
+        "tags": ["神圣"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张神明牌，奥林匹斯山加 6 分。"
+          }
+        ]
+      },
+      {
+        "number": 50,
+        "name": "德尔斐神谕",
+        "baseScore": 7,
+        "tags": ["神圣"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。这样做时，查看牌库顶的五张牌，选择任意数量放到牌库底，再将其余牌按原顺序放回牌库顶。"
+          }
+        ]
+      },
+      {
+        "number": 51,
+        "name": "雅典卫城",
+        "baseScore": 7,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有至少一张带「君主」标签的牌，雅典卫城加 7 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一张带「艺术」标签的牌，雅典卫城加 7 分。"
+          }
+        ]
+      },
+      {
+        "number": 52,
+        "name": "珀耳塞福涅的花园",
+        "baseScore": 4,
+        "tags": ["神圣", "植物"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一张带「植物」标签的物品牌，珀耳塞福涅的花园加 4 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。"
+          }
+        ]
+      },
+      {
+        "number": 53,
+        "name": "勒特河",
+        "baseScore": 6,
+        "tags": ["水生", "神圣"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。"
+          },
+          {
+            "type": "penalty",
+            "description": "计分时，如果勒特河不在冥界，扣 20 分。在终局处理惩罚清除的阶段，选择冥界中的一名英雄，清除其标签和奖励。"
+          }
+        ]
+      },
+      {
+        "number": 54,
+        "name": "斯堤克斯河",
+        "baseScore": 0,
+        "tags": ["水生", "神圣", "魔法"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果同时拥有至少一张神明牌和一名存活英雄，斯堤克斯河加 5 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。"
+          },
+          {
+            "type": "penalty",
+            "description": "如果斯堤克斯河不在冥界，扣 20 分。"
+          }
+        ]
+      },
+      {
+        "number": 55,
+        "name": "哈迪斯祭坛",
+        "baseScore": 0,
+        "tags": ["神圣"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "冥界中每有一名英雄，哈迪斯祭坛加 7 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。这样做时，可以再将手牌中的一名英雄移至冥界，并从牌库顶抽一张牌加入手牌。"
+          }
+        ]
+      },
+      {
+        "number": 56,
+        "name": "帕特农神庙",
+        "baseScore": 6,
+        "tags": ["神圣"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有至少一张神明牌，帕特农神庙加 6 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "每有一张带「艺术」标签的牌，帕特农神庙加 6 分。"
+          }
+        ]
+      },
+      {
+        "number": 57,
+        "name": "弥诺陶洛斯迷宫",
+        "baseScore": 3,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "如果拥有至少一张带「敌对」标签的怪物牌，弥诺陶洛斯迷宫加 10 分。"
+          },
+          {
+            "type": "bonus",
+            "description": "如果至少有一名带「聪慧」标签的存活英雄，弥诺陶洛斯迷宫另加 10 分。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "怪物",
+    "cards": [
+      {
+        "number": 58,
+        "name": "安泰俄斯",
+        "baseScore": 18,
+        "tags": ["敌对"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "终局时，本牌在手牌中才会发动。所有英雄按迎战顺序移至冥界，遇到带有「强壮」的英雄时停止。"
+          }
+        ]
+      },
+      {
+        "number": 59,
+        "name": "卡吕冬野猪",
+        "baseScore": 24,
+        "tags": ["敌对"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "终局时，若本牌在手牌中，且结算此效果时存活英雄少于三名，将所有存活英雄送入冥界。"
+          }
+        ]
+      },
+      {
+        "number": 60,
+        "name": "刻耳柏洛斯",
+        "baseScore": 5,
+        "tags": ["敌对"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "在自己回合结束时的弃牌步骤，可以将本牌弃置到自己的冥界。"
+          },
+          {
+            "type": "bonus",
+            "description": "冥界中每有一名英雄，+5 分。"
+          },
+          {
+            "type": "penalty",
+            "description": "若刻耳柏洛斯不在冥界，-5 分。"
+          }
+        ]
+      },
+      {
+        "number": 61,
+        "name": "喀戎",
+        "baseScore": 6,
+        "tags": ["友善", "睿智"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "终局添加标签时，可以为一名存活英雄添加任意一种该英雄尚未拥有的标签。"
+          }
+        ]
+      },
+      {
+        "number": 62,
+        "name": "树宁芙",
+        "baseScore": 14,
+        "tags": ["友善", "植物", "睿智"],
+        "effects": []
+      },
+      {
+        "number": 63,
+        "name": "海德拉",
+        "baseScore": 17,
+        "tags": ["敌对"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "终局时，若本牌在手牌中，且结算此效果时存活英雄合计拥有的不同标签少于三种，将所有存活英雄送入冥界。"
+          }
+        ]
+      },
+      {
+        "number": 64,
+        "name": "美杜莎",
+        "baseScore": 15,
+        "tags": ["敌对"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "终局时，本牌在手牌中才会发动。所有英雄按迎战顺序移至冥界，遇到带有「聪慧」或「敏捷」的英雄时停止。"
+          }
+        ]
+      },
+      {
+        "number": 65,
+        "name": "弥诺陶洛斯",
+        "baseScore": 15,
+        "tags": ["敌对"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "终局时，本牌在手牌中才会发动。所有英雄按迎战顺序移至冥界，遇到带有「聪慧」或「强壮」的英雄时停止。"
+          }
+        ]
+      },
+      {
+        "number": 66,
+        "name": "珀伽索斯",
+        "baseScore": 20,
+        "tags": ["友善"],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "终局添加标签时，可以将「艺术」和「敏捷」添加给同一名存活英雄。每种标签最多保留一份。"
+          },
+          {
+            "type": "penalty",
+            "description": "若没有任何带「睿智」标签的卡牌，-10 分。"
+          }
+        ]
+      },
+      {
+        "number": 67,
+        "name": "斯库拉与卡律布狄斯",
+        "baseScore": 17,
+        "tags": ["敌对", "水生"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "终局时，本牌在手牌中才会发动。所有英雄按迎战顺序移至冥界，遇到带有「敏捷」的英雄时停止。"
+          }
+        ]
+      },
+      {
+        "number": 68,
+        "name": "塞壬海妖",
+        "baseScore": 16,
+        "tags": ["敌对", "水生", "艺术"],
+        "effects": [
+          {
+            "type": "penalty",
+            "description": "终局时，本牌在手牌中才会发动。所有英雄按迎战顺序移至冥界，遇到带有「聪慧」的英雄时停止。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "任务",
+    "cards": [
+      {
+        "number": 69,
+        "name": "十二伟业",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名存活英雄，每有一张带「强壮」标签的卡牌，+12 分，每有一张带「敌对」标签的怪物牌，再 +12 分。"
+          }
+        ]
+      },
+      {
+        "number": 70,
+        "name": "神格化",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若同时拥有至少一名英雄（存活或在冥界）、一张神明牌、一张带「神圣」标签的卡牌和一张带「魔法」标签的卡牌，+28 分。"
+          }
+        ]
+      },
+      {
+        "number": 71,
+        "name": "厄琉息斯秘仪",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名存活英雄，且「植物」「艺术」「魔法」三种标签各自至少出现在一张卡牌上，+27 分。"
+          }
+        ]
+      },
+      {
+        "number": 72,
+        "name": "史诗任务",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若同时拥有至少一名存活英雄，以及至少各一张神明、地区、怪物和物品牌，+30 分。"
+          }
+        ]
+      },
+      {
+        "number": 73,
+        "name": "觐见神明",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名存活英雄，每有一张神明牌，+8 分，每有一张带「神圣」标签的卡牌，再 +8 分。"
+          }
+        ]
+      },
+      {
+        "number": 74,
+        "name": "漫长旅途",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名存活英雄，每有一张地区牌，+11 分。"
+          }
+        ]
+      },
+      {
+        "number": 75,
+        "name": "失落的知识",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名存活英雄，按「艺术」「魔法」「睿智」三个标签分别计分。每有一张卡牌带其中一个标签，该标签 +7 分。同一张卡牌有多个符合的标签时，每个标签各计一次。"
+          }
+        ]
+      },
+      {
+        "number": 76,
+        "name": "奥林匹克运动会",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "每有一名带「敏捷」或「强壮」标签的存活英雄，+11 分。同时拥有两个标签的英雄只计一次。"
+          }
+        ]
+      },
+      {
+        "number": 77,
+        "name": "叛乱王国",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名带「君主」标签的存活英雄，以及至少一张带「睿智」标签的卡牌，+27 分。"
+          }
+        ]
+      },
+      {
+        "number": 78,
+        "name": "特洛伊战争",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名存活英雄，每有一张带「战士」标签的卡牌，+13 分。"
+          }
+        ]
+      },
+      {
+        "number": 79,
+        "name": "冥界之旅",
+        "baseScore": 0,
+        "tags": [],
+        "effects": [
+          {
+            "type": "bonus",
+            "description": "若有至少一名存活英雄，冥界中每有一张卡牌，+6 分。"
+          }
+        ]
+      }
+    ]
+  }
+]
