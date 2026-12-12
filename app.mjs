@@ -4,7 +4,9 @@ const byId = (id) => document.getElementById(id);
 const library = byId("library");
 const libraryContent = byId("library-content");
 const libraryToggle = byId("library-toggle");
-const mobileLayout = window.matchMedia("(max-width: 670px)");
+const viewSelection = byId("view-selection");
+const scorePanel = byId("score-panel");
+const mobileLayout = window.matchMedia("(max-width: 760px), (max-width: 960px) and (max-height: 540px)");
 const playerList = byId("player-list");
 const settlement = byId("settlement");
 const settlementFooter = byId("settlement-footer");
@@ -149,8 +151,10 @@ function changeSelection(number, target) {
   if (target === "hand" && selection.hand.length >= handLimit) {
     feedback.className = "selection-error";
     feedback.textContent = "手牌已满，请先把一张手牌移入冥界或移除。";
+    feedback.scrollIntoView({ block: "nearest" });
     return false;
   }
+  if (mobileLayout.matches && activePlayer.selectionFinished) libraryCollapsed = true;
   if (previous) selection[previous].splice(selection[previous].indexOf(number), 1);
   if (target) selection[target].push(number);
   activePlayer.selectionFinished = false;
@@ -193,7 +197,7 @@ function renderFilters() {
     const control = button(filter || "全部", "filter", () => {
       category = filter;
       renderFilters();
-      renderLibrary();
+      filterLibrary();
       byId("categories").querySelector('[aria-pressed="true"]').focus();
     });
     control.setAttribute("aria-pressed", String(category === filter));
@@ -227,8 +231,8 @@ function renderPlayers() {
     const outcome = control.querySelector(".player-outcome");
     const scored = player.selectionFinished && player.result?.status === "scored";
     const win = winners.includes(player) ? winners.length === 1 ? "获胜" : "并列获胜" : "";
-    score.textContent = scored ? `${player.result.total} 分` : "—";
-    outcome.textContent = win;
+    score.textContent = scored ? `${player.result.total} 分` : "";
+    outcome.textContent = win && winners.length > 1 && mobileLayout.matches ? "并列" : win;
     outcome.hidden = !win;
     control.setAttribute("aria-label", [name, scored ? score.textContent : "未计分", win].filter(Boolean).join("，"));
   }
@@ -240,6 +244,8 @@ function selectPlayer(player) {
   activePlayer.editorOpen = byId("decision-editor")?.open ?? activePlayer.editorOpen;
   clearDrag();
   activePlayer = player;
+  libraryCollapsed = false;
+  scorePanel.scrollTop = 0;
   saveGame();
   settlement.replaceChildren();
   byId("hand").replaceChildren();
@@ -251,67 +257,98 @@ function selectPlayer(player) {
   playerList.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
 }
 
-function renderLibrary() {
+function nextZoneFor(current) {
+  if (current === "hand") return "afterlife";
+  if (current === "afterlife") return null;
+  return activePlayer.selection.hand.length < handLimit ? "hand" : "afterlife";
+}
+
+function createLibraryRow(card) {
+  const row = element("li");
+  const control = button("", "library-card", () => changeSelection(card.number, nextZoneFor(pickedZone(card.number))));
+  control.dataset.card = card.number;
+  makeDraggable(control, card.number);
+  const meta = element("small", "card-meta");
+  meta.append(element("span", "", card.category));
+  if (card.tags.length) meta.append(tagLabels(card.tags));
+  if (card.promo) meta.append(element("span", "", "推广牌"));
+  const duplicate = element("span", "duplicate-card");
+  meta.append(duplicate);
+  const text = element("span", "card-text");
+  text.append(element("strong", "", card.name), meta);
+  const marker = element("span", "card-number");
+  marker.append(categoryIcon(card.category), element("span", "", String(card.number).padStart(2, "0")));
+  const action = element("span", "card-action");
+  control.append(marker, text, element("span", "library-base", String(card.baseScore)), action);
+  row.append(control);
+  return { card, row, control, duplicate, action };
+}
+
+const libraryRows = [];
+const noMatches = element("li", "empty", "没有符合条件的牌。");
+
+function filterLibrary() {
   const query = byId("search").value.trim().replace(/^#/, "");
-  const entries = [...deck.values()].filter((card) =>
-    (!category || card.category === category) &&
-    (!query || card.name.includes(query) || card.tags.some((tag) => tag.includes(query)) ||
-      (/^\d+$/.test(query) && card.number === Number(query))));
-  byId("library-count").textContent = `${entries.length} 张`;
-  const defaultZone = activePlayer.selection.hand.length < handLimit ? "hand" : "afterlife";
-  const focusedCard = document.activeElement?.dataset.card;
-  const noMatches = element("li", "empty", "没有符合条件的牌。");
-  library.replaceChildren(...(entries.length ? entries.map((card) => {
-    const currentZone = pickedZone(card.number);
-    const nextZone = currentZone === "hand" ? "afterlife" : currentZone === "afterlife" ? null : defaultZone;
-    const duplicate = duplicateCardLabel(card.number);
-    const row = element("li");
-    const control = button("", "library-card", () =>
-      changeSelection(card.number, nextZone));
-    const position = currentZone ? zones[currentZone] : defaultZone === "afterlife" ? "＋冥界" : "+";
-    control.dataset.card = card.number;
-    control.dataset.category = card.category;
-    if (currentZone) control.dataset.zone = currentZone;
-    const action = nextZone ? `${currentZone ? "移入" : "加入"}${zones[nextZone]}` : `从${zones[currentZone]}移除`;
-    control.title = `${action} ${card.name}${duplicate ? `，${duplicate}` : ""}`;
-    control.setAttribute("aria-label", control.title);
-    makeDraggable(control, card.number);
-    control.addEventListener("click", () => {
-      library.querySelector(`[data-card="${card.number}"]`)?.focus({ preventScroll: true });
-    });
-    const meta = element("small", "card-meta");
-    meta.append(element("span", "", card.category));
-    if (card.tags.length) meta.append(tagLabels(card.tags));
-    if (card.promo) meta.append(element("span", "", "推广牌"));
-    if (duplicate) meta.append(element("span", "duplicate-card", duplicate));
-    const text = element("span", "card-text");
-    text.append(element("strong", "", card.name), meta);
-    const marker = element("span", "card-number");
-    marker.append(categoryIcon(card.category), element("span", "", String(card.number).padStart(2, "0")));
-    control.append(
-      marker,
-      element("span", "library-base", String(card.baseScore)),
-      text,
-      element("span", "card-action", position),
-    );
-    row.append(control);
-    return row;
-  }) : [noMatches]));
-  if (focusedCard) library.querySelector(`[data-card="${focusedCard}"]`)?.focus({ preventScroll: true });
+  const number = /^\d+$/.test(query) ? Number(query) : null;
+  let count = 0;
+  for (const { card, row } of libraryRows) {
+    const matches = (!category || card.category === category) &&
+      (!query || card.name.includes(query) || card.tags.some((tag) => tag.includes(query)) || card.number === number);
+    row.hidden = !matches;
+    if (matches) count++;
+  }
+  noMatches.hidden = count > 0;
+  byId("library-count").textContent = `${count} 张`;
+  library.scrollTop = 0;
+}
+
+function renderLibrary() {
+  for (const { card, control, duplicate, action } of libraryRows) {
+    const current = pickedZone(card.number);
+    const next = nextZoneFor(current);
+    const otherPlayers = duplicateCardLabel(card.number);
+    const verb = next ? `${current ? "移入" : "加入"}${zones[next]}` : "从冥界移除";
+    const title = `${verb} ${card.name}${otherPlayers ? `，${otherPlayers}` : ""}`;
+    if (control.title === title) continue;
+    control.title = title;
+    control.setAttribute("aria-label", title);
+    if (current) control.dataset.zone = current;
+    else delete control.dataset.zone;
+    duplicate.hidden = !otherPlayers;
+    duplicate.textContent = otherPlayers;
+    action.classList.toggle("to-afterlife", !current && next === "afterlife");
+    action.textContent = current ? zones[current] : next === "afterlife" ? "＋冥界" : "+";
+  }
 }
 
 function renderLibraryDisclosure() {
-  const expanded = !mobileLayout.matches || !libraryCollapsed;
-  const moveFocus = !expanded && libraryContent.contains(document.activeElement);
-  libraryContent.hidden = !expanded;
-  libraryToggle.setAttribute("aria-expanded", String(expanded));
-  libraryToggle.setAttribute("aria-label", expanded ? "折叠牌库" : "展开牌库");
-  libraryToggle.textContent = expanded ? "折叠" : "展开";
-  if (moveFocus) libraryToggle.focus({ preventScroll: true });
+  const mobile = mobileLayout.matches;
+  const { selectionFinished, selection } = activePlayer;
+  const browsing = !selectionFinished && !libraryCollapsed;
+  const libraryPanel = library.closest(".library");
+  const focused = document.activeElement;
+  libraryPanel.hidden = mobile && selectionFinished;
+  libraryContent.hidden = mobile && !browsing;
+  scorePanel.hidden = mobile && browsing;
+  byId("mobile-actions").hidden = !mobile || selectionFinished;
+  libraryToggle.setAttribute("aria-expanded", String(!libraryContent.hidden));
+  libraryToggle.textContent = browsing ? "查看已选" : "展开牌库";
+  byId("zone-summary").hidden = !browsing;
+  byId("back-to-library").hidden = browsing;
+  byId("mobile-hand").textContent = `${selection.hand.length} / ${handLimit}`;
+  byId("mobile-afterlife").textContent = selection.afterlife.length;
+  viewSelection.setAttribute("aria-expanded", String(!scorePanel.hidden));
+  viewSelection.setAttribute("aria-label", browsing
+    ? `查看已选牌，手牌 ${selection.hand.length} 张，冥界 ${selection.afterlife.length} 张` : "返回牌库");
+  byId("mobile-finish").disabled = !hasSelectedCards(activePlayer);
+  if (mobile && !selectionFinished && ((browsing && scorePanel.contains(focused)) ||
+    (!browsing && libraryContent.contains(focused)))) {
+    viewSelection.focus({ preventScroll: true });
+  }
 }
 
 function libraryFocusTarget() {
-  return libraryContent.hidden ? libraryToggle : byId("search");
+  return mobileLayout.matches ? viewSelection : byId("search");
 }
 
 function renderZones(rows = []) {
@@ -329,11 +366,22 @@ function renderZones(rows = []) {
     byId(`${zone}-columns`).hidden = !selectionFinished || ids.length === 0;
     const cards = ids.map((number) => {
       const row = scoreRow(deck.get(number), zone, scores.get(number));
-      row.querySelector("details").open = previousDetails.get(String(number)) ?? !selectionFinished;
+      row.querySelector("details").open = previousDetails.get(String(number)) ?? (!selectionFinished && !mobileLayout.matches);
       return row;
     });
-    const emptyText = zone === "hand" ? "点击牌库里的卡牌加入手牌。" : "把卡牌拖到这里，或点击手牌旁的「冥界」。";
-    byId(zone).replaceChildren(...(cards.length ? cards : [element("li", "zone-empty", emptyText)]));
+    if (!cards.length) {
+      const empty = element("li", "zone-empty", zone === "hand"
+        ? `在牌库中点选卡牌，最多可选 ${handLimit} 张手牌`
+        : "再次点击牌库中已选的手牌，将它移入冥界");
+      if (zone === "hand") {
+        const slots = element("div", "hand-slots");
+        slots.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < handLimit; i++) slots.append(element("span"));
+        empty.prepend(slots);
+      }
+      cards.push(empty);
+    }
+    byId(zone).replaceChildren(...cards);
   }
   if (activeCard && activeControl) {
     document.querySelector(`[data-score-card="${activeCard}"] ${activeControl}`)?.focus({ preventScroll: true });
@@ -473,7 +521,8 @@ function renderSettlement(focusChoice = null) {
   const previousEditor = byId("decision-editor");
   player.editorOpen = selectionFinished && (previousEditor?.open ?? player.editorOpen);
   const hasSelection = hasSelectedCards(player);
-  byId("settlement-title").textContent = selectionFinished ? "终局结算" : "已选牌效果";
+  renderLibraryDisclosure();
+  byId("settlement-label").textContent = selectionFinished ? "终局结算" : `玩家 ${player.number} · 已选牌`;
   byId("finish-selection").hidden = selectionFinished;
   byId("finish-selection").disabled = !hasSelection;
   const resume = byId("resume-selection");
@@ -618,26 +667,39 @@ function resetSelections(targets, message) {
   feedback.textContent = message;
 }
 
-byId("search").addEventListener("input", renderLibrary);
-libraryToggle.addEventListener("click", () => {
+byId("search").addEventListener("input", filterLibrary);
+byId("search").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.isComposing && mobileLayout.matches) event.currentTarget.blur();
+});
+
+function toggleLibrary() {
   libraryCollapsed = !libraryCollapsed;
   renderLibraryDisclosure();
+  if (libraryCollapsed) scorePanel.scrollTop = 0;
+}
+libraryToggle.addEventListener("click", toggleLibrary);
+viewSelection.addEventListener("click", toggleLibrary);
+mobileLayout.addEventListener("change", () => {
+  renderLibraryDisclosure();
+  renderPlayers();
 });
-mobileLayout.addEventListener("change", renderLibraryDisclosure);
-byId("reset-all").addEventListener("click", () => {
-  resetSelections(players, "所有玩家的选牌已清空。");
-});
-byId("finish-selection").addEventListener("click", () => {
+function finishSelection() {
   activePlayer.selectionFinished = true;
   activePlayer.scoreError = null;
+  byId("selection-status").className = "sr-only";
+  byId("selection-status").textContent = "";
+  scorePanel.scrollTop = 0;
   saveGame();
   renderSettlement();
   byId("resume-selection").focus({ preventScroll: true });
-});
+}
+byId("finish-selection").addEventListener("click", finishSelection);
+byId("mobile-finish").addEventListener("click", finishSelection);
 byId("resume-selection").addEventListener("click", () => {
   const canceled = Boolean(activePlayer.scoreWorker);
   if (canceled) invalidateScore(activePlayer);
   activePlayer.selectionFinished = false;
+  libraryCollapsed = false;
   saveGame();
   renderSettlement();
   if (canceled) {
@@ -645,7 +707,7 @@ byId("resume-selection").addEventListener("click", () => {
     feedback.className = "sr-only";
     feedback.textContent = "已取消结算，选牌已保留。";
   }
-  byId("finish-selection").focus({ preventScroll: true });
+  byId(mobileLayout.matches ? "mobile-finish" : "finish-selection").focus({ preventScroll: true });
 });
 for (const zone of dropZones) {
   const target = zone.dataset.dropZone;
@@ -676,9 +738,19 @@ byId("undo").addEventListener("click", () => {
   saveGame();
   renderSettlement();
 });
-byId("reset").addEventListener("click", () => {
-  resetSelections([activePlayer], `玩家 ${activePlayer.number} 的选牌已清空。`);
-});
+function confirmReset(targets, label) {
+  const dialog = byId("reset-dialog");
+  byId("reset-title").textContent = `清空${label}的选牌？`;
+  dialog.returnValue = "cancel";
+  dialog.addEventListener("close", () => {
+    if (dialog.returnValue !== "confirm") return;
+    libraryCollapsed = false;
+    resetSelections(targets, `${label}的选牌已清空。`);
+  }, { once: true });
+  dialog.showModal();
+}
+byId("reset-all").addEventListener("click", () => confirmReset(players, "所有玩家"));
+byId("reset").addEventListener("click", () => confirmReset([activePlayer], `玩家 ${activePlayer.number}`));
 
 try {
   const response = await fetch("./cards.json");
@@ -696,7 +768,10 @@ try {
   }
   restoreGame();
   byId("loading").hidden = true;
+  for (const card of deck.values()) libraryRows.push(createLibraryRow(card));
+  library.replaceChildren(...libraryRows.map(({ row }) => row), noMatches);
   renderFilters();
+  filterLibrary();
   render();
   for (const player of players) {
     if (player !== activePlayer && player.selectionFinished) requestScore(player);

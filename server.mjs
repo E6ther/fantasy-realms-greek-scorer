@@ -6,6 +6,7 @@ const files = new Map([
   ["/", ["index.html", "text/html"]],
   ["/index.html", ["index.html", "text/html"]],
   ["/style.css", ["style.css", "text/css"]],
+  ["/resource/olympus.svg", ["resource/olympus.svg", "image/svg+xml"]],
   ["/cards.json", ["cards.json", "application/json"]],
   ["/Fantasy-Realms-Greek_Legend---Rulebook-WEB.pdf", ["Fantasy-Realms-Greek_Legend---Rulebook-WEB.pdf", "application/pdf"]],
   ...["app", "scorer", "points", "score-worker"].map((module) => [`/${module}.mjs`, [`${module}.mjs`, "text/javascript"]]),
