@@ -339,36 +339,32 @@ h2 .icon { color: var(--blue); }
 }
 .score-head, .card-summary, .sheet-total {
   display: grid;
+  grid-template-columns: var(--score-columns);
   align-items: center;
   gap: var(--score-gap);
   padding: 8px var(--score-inset);
 }
 .score-head {
-  grid-template-columns: var(--score-columns) var(--actions-width);
   background: #f1eee5;
   color: #47534b;
   font-size: .77rem;
   font-weight: 650;
 }
 .score-head span:not(:first-child), .numeric { text-align: right; font-variant-numeric: tabular-nums; }
-.score-head span:last-child, .score-row-controls {
-  border-inline-start: 1px solid #d8d1c4;
-  padding-inline-start: 10px;
-}
-.score-head span:last-child { text-align: center; }
 .score-row { position: relative; border-bottom: 1px solid var(--line); }
 .score-row:last-child { border-bottom: 0; }
-.card-summary, .sheet-total {
-  grid-template-columns: var(--score-columns);
-  padding-inline-end: calc(var(--score-inset) + var(--actions-width) + var(--score-gap));
-}
 .card-summary {
   list-style: none;
   min-height: 52px;
   color: var(--ink);
 }
-.card-preview .card-summary { grid-template-columns: minmax(0, 1fr); }
+.card-preview .card-summary {
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline-end: calc(var(--score-inset) + var(--actions-width) + var(--score-gap));
+}
 .score-row-controls {
+  border-inline-start: 1px solid #d8d1c4;
+  padding-inline-start: 10px;
   position: absolute;
   inset-block-start: 9px;
   inset-inline-end: var(--score-inset);
@@ -634,11 +630,7 @@ details[open] .score-name::before { transform: rotate(90deg); }
     gap: 4px;
     padding: 10px var(--score-inset);
   }
-  .score-row:not(.card-preview) .score-name {
-    grid-column: 1 / -1;
-    padding-right: var(--actions-width);
-    min-height: 36px;
-  }
+  .score-row:not(.card-preview) .score-name { grid-column: 1 / -1; }
   .score-row .numeric { font-size: .9rem; }
   .numeric::before { display: block; color: var(--muted); font-size: .74rem; font-weight: 400; }
   .numeric:nth-child(2)::before { content: "基础"; }

@@ -497,21 +497,19 @@ function scoreRow(card, zone, result) {
   );
   breakdown.prepend(tagDetails);
   details.append(summary, breakdown);
+  row.append(details);
+  if (selectionFinished) return row;
 
-  const controls = element("div", "score-row-controls");
-  if (!moved) {
-    const target = zone === "hand" ? "afterlife" : "hand";
-    const moveLabel = `将${name}移入${zones[target]}`;
-    const move = button(zones[target], "move-card", () => {
-      if (changeSelection(number, target)) {
-        byId(target).querySelector(`[data-score-card="${number}"] .move-card`)?.focus();
-      }
-    });
-    move.dataset.targetZone = target;
-    move.title = moveLabel;
-    move.setAttribute("aria-label", moveLabel);
-    controls.append(move);
-  }
+  const target = zone === "hand" ? "afterlife" : "hand";
+  const moveLabel = `将${name}移入${zones[target]}`;
+  const move = button(zones[target], "move-card", () => {
+    if (changeSelection(number, target)) {
+      byId(target).querySelector(`[data-score-card="${number}"] .move-card`)?.focus();
+    }
+  });
+  move.dataset.targetZone = target;
+  move.title = moveLabel;
+  move.setAttribute("aria-label", moveLabel);
   const remove = button("×", "remove", () => {
     changeSelection(number, null);
     const next = byId(zone).querySelector(".remove") ?? libraryFocusTarget();
@@ -519,8 +517,9 @@ function scoreRow(card, zone, result) {
   });
   remove.title = `移除${name}`;
   remove.setAttribute("aria-label", `移除${zones[zone]}中的${name}`);
-  controls.append(remove);
-  row.append(details, controls);
+  const controls = element("div", "score-row-controls");
+  controls.append(move, remove);
+  row.append(controls);
   return row;
 }
 
