@@ -320,17 +320,6 @@ h2 .icon { color: var(--blue); }
 .move-card[data-target-zone="afterlife"]:hover { background: #eaddf0; }
 .remove:hover { background: #f3e9df; color: var(--danger); }
 .zone-empty { padding: 34px var(--score-inset); color: var(--muted); font-size: .87rem; text-align: center; line-height: 1.6; }
-.hand-slots { display: flex; gap: 2%; justify-content: center; margin-bottom: 18px; }
-.hand-slots span {
-  width: min(12%, 65px);
-  aspect-ratio: 5/7;
-  display: grid;
-  place-items: center;
-  border: 1px dashed #bac8d6;
-  border-radius: 7px;
-  background: #f6f8fa;
-}
-.hand-slots span::before { content: ""; width: 16%; aspect-ratio: 1; border: 1px solid #c4d0dd; transform: rotate(45deg); }
 .empty { padding: 20px; color: var(--muted); font-size: .9rem; }
 .selection-error { color: var(--danger); font-size: .86rem; padding: 9px var(--score-inset); }
 .sr-only {

@@ -402,16 +402,9 @@ function renderZones(rows = []) {
       return row;
     });
     if (!cards.length) {
-      const empty = element("li", "zone-empty", zone === "hand"
-        ? `在牌库中点选卡牌，最多可选 ${handLimit} 张手牌`
-        : "再次点击牌库中已选的手牌，将它移入冥界");
-      if (zone === "hand") {
-        const slots = element("div", "hand-slots");
-        slots.setAttribute("aria-hidden", "true");
-        for (let i = 0; i < handLimit; i++) slots.append(element("span"));
-        empty.prepend(slots);
-      }
-      cards.push(empty);
+      cards.push(element("li", "zone-empty", zone === "hand"
+        ? "点击牌库中的卡牌加入手牌"
+        : "再次点击牌库中已选的手牌，将它移入冥界"));
     }
     byId(zone).replaceChildren(...cards);
   }
