@@ -2,8 +2,7 @@ import { categories, penaltyLabels } from "./scorer.mjs";
 
 const byId = (id) => document.getElementById(id);
 const library = byId("library");
-const libraryContent = byId("library-content");
-const libraryToggle = byId("library-toggle");
+const libraryPanel = library.closest(".library");
 const viewSelection = byId("view-selection");
 const scorePanel = byId("score-panel");
 const mobileLayout = window.matchMedia("(max-width: 760px), (max-width: 960px) and (max-height: 540px)");
@@ -291,7 +290,7 @@ function nextZoneFor(current) {
 
 function createLibraryRow(card) {
   const row = element("li");
-  const control = button("", "library-card", () => changeSelection(card.number, nextZoneFor(pickedZone(card.number))));
+  const control = button("", "library-card", () => changeSelection(card.number, nextZoneFor(control.dataset.zone)));
   control.dataset.card = card.number;
   makeDraggable(control, card.number);
   const meta = element("small", "card-meta");
@@ -328,9 +327,13 @@ function filterLibrary() {
   library.scrollTop = 0;
 }
 
-function renderLibrary() {
+function renderLibrary(scores) {
   for (const { card, control, duplicate, action } of libraryRows) {
-    const current = pickedZone(card.number);
+    const original = pickedZone(card.number);
+    const current = scores.get(card.number)?.zone ?? original;
+    // Dragging a banished card back would be a no-op on the original hand.
+    const canDrag = current === original;
+    if (control.draggable !== canDrag) control.draggable = canDrag;
     const next = nextZoneFor(current);
     const otherPlayers = duplicateCardLabel(card.number);
     const verb = next ? `${current ? "移入" : "加入"}${zones[next]}` : "从冥界移除";
@@ -351,14 +354,11 @@ function renderLibraryDisclosure() {
   const mobile = mobileLayout.matches;
   const { selectionFinished, selection } = activePlayer;
   const browsing = !selectionFinished && !libraryCollapsed;
-  const libraryPanel = library.closest(".library");
   const focused = document.activeElement;
-  libraryPanel.hidden = mobile && selectionFinished;
-  libraryContent.hidden = mobile && !browsing;
+  libraryPanel.hidden = mobile && !browsing;
   scorePanel.hidden = mobile && browsing;
   byId("mobile-actions").hidden = !mobile || selectionFinished;
-  libraryToggle.setAttribute("aria-expanded", String(!libraryContent.hidden));
-  libraryToggle.textContent = browsing ? "查看已选" : "展开牌库";
+  byId("view-label").hidden = !browsing;
   byId("zone-summary").hidden = !browsing;
   byId("back-to-library").hidden = browsing;
   byId("mobile-hand").textContent = `${selection.hand.length} / ${handLimit}`;
@@ -374,7 +374,7 @@ function renderLibraryDisclosure() {
     control.title = last ? `撤销对${deck.get(last.number).name}的操作` : "暂无可撤销的选牌";
   }
   if (mobile && !selectionFinished && ((browsing && scorePanel.contains(focused)) ||
-    (!browsing && libraryContent.contains(focused)))) {
+    (!browsing && libraryPanel.contains(focused)))) {
     viewSelection.focus({ preventScroll: true });
   }
 }
@@ -383,17 +383,24 @@ function libraryFocusTarget() {
   return mobileLayout.matches ? viewSelection : byId("search");
 }
 
-function renderZones(rows = []) {
+function renderZones(scores) {
   const { selection, selectionFinished } = activePlayer;
-  const scores = new Map(rows.map((row) => [row.number, row]));
+  // Endgame moves affect the display only. Keep the input order for resuming selection.
+  let displayed = selection;
+  if (scores.size) {
+    displayed = { hand: [], afterlife: [] };
+    for (const { number, zone } of scores.values()) displayed[zone].push(number);
+  }
   const active = document.activeElement;
   const activeCard = active?.closest(".score-row")?.dataset.scoreCard;
   const activeControl = [".move-card", ".remove", "summary"].find((selector) => active?.matches(selector));
   const detailsSelector = selectionFinished ? ".score-row:not(.card-preview) details" : ".card-preview details";
   const previousDetails = new Map([...document.querySelectorAll(detailsSelector)].map((details) =>
     [details.closest(".score-row").dataset.scoreCard, details.open]));
-  for (const zone of Object.keys(zones)) {
-    const ids = selection[zone];
+  for (const section of dropZones) {
+    const zone = section.dataset.dropZone;
+    const ids = displayed[zone];
+    section.hidden = selectionFinished && ids.length === 0;
     byId(`${zone}-count`).textContent = zone === "hand" ? `${ids.length} / ${handLimit}` : String(ids.length);
     byId(`${zone}-columns`).hidden = !selectionFinished || ids.length === 0;
     const cards = ids.map((number) => {
@@ -401,7 +408,7 @@ function renderZones(rows = []) {
       row.querySelector("details").open = previousDetails.get(String(number)) ?? (!selectionFinished && !mobileLayout.matches);
       return row;
     });
-    if (!cards.length) {
+    if (!cards.length && !selectionFinished) {
       cards.push(element("li", "zone-empty", zone === "hand"
         ? "点击牌库中的卡牌加入手牌"
         : "再次点击牌库中已选的手牌，将它移入冥界"));
@@ -437,7 +444,8 @@ function scoreRow(card, zone, result) {
   const { selectionFinished } = activePlayer;
   const row = element("li", selectionFinished ? "score-row" : "score-row card-preview");
   row.dataset.scoreCard = number;
-  makeDraggable(row, number);
+  const moved = result && result.zone !== pickedZone(number);
+  if (!moved) makeDraggable(row, number);
   const adjustments = result?.adjustments ?? [];
   const adjusted = adjustments.reduce((total, { amount }) => total + amount, 0);
   const details = element("details", "card-details");
@@ -445,8 +453,8 @@ function scoreRow(card, zone, result) {
   const title = element("span", "score-name");
   const label = element("span");
   label.append(element("strong", "", name));
-  if (result && result.zone !== zone) {
-    label.append(element("small", "zone-outcome", `结算后移入${zones[result.zone]}`));
+  if (moved) {
+    label.append(element("small", "zone-outcome", "终局时从手牌移入"));
   }
   const duplicate = duplicateCardLabel(number);
   if (duplicate) label.append(element("small", "duplicate-card", duplicate));
@@ -490,16 +498,20 @@ function scoreRow(card, zone, result) {
   breakdown.prepend(tagDetails);
   details.append(summary, breakdown);
 
-  const target = zone === "hand" ? "afterlife" : "hand";
-  const moveLabel = `将${name}移入${zones[target]}`;
-  const move = button(zones[target], "move-card", () => {
-    if (changeSelection(number, target)) {
-      byId(target).querySelector(`[data-score-card="${number}"] .move-card`)?.focus();
-    }
-  });
-  move.dataset.targetZone = target;
-  move.title = moveLabel;
-  move.setAttribute("aria-label", moveLabel);
+  const controls = element("div", "score-row-controls");
+  if (!moved) {
+    const target = zone === "hand" ? "afterlife" : "hand";
+    const moveLabel = `将${name}移入${zones[target]}`;
+    const move = button(zones[target], "move-card", () => {
+      if (changeSelection(number, target)) {
+        byId(target).querySelector(`[data-score-card="${number}"] .move-card`)?.focus();
+      }
+    });
+    move.dataset.targetZone = target;
+    move.title = moveLabel;
+    move.setAttribute("aria-label", moveLabel);
+    controls.append(move);
+  }
   const remove = button("×", "remove", () => {
     changeSelection(number, null);
     const next = byId(zone).querySelector(".remove") ?? libraryFocusTarget();
@@ -507,8 +519,7 @@ function scoreRow(card, zone, result) {
   });
   remove.title = `移除${name}`;
   remove.setAttribute("aria-label", `移除${zones[zone]}中的${name}`);
-  const controls = element("div", "score-row-controls");
-  controls.append(move, remove);
+  controls.append(remove);
   row.append(details, controls);
   return row;
 }
@@ -546,8 +557,14 @@ function requestScore(player, focusChoice) {
     player.scoreWorker = null;
     player.result = result;
     player.scoreError = error;
+    if (result?.status === "scored" && !result.choices.length && player.editedChoices !== null) {
+      player.editedChoices = null;
+      player.editHistory.length = 0;
+      player.editorOpen = false;
+      saveGame();
+    }
     if (player === activePlayer && player.selectionFinished) {
-      renderSettlement(document.activeElement === document.body ? focusChoice : null);
+      render(document.activeElement === document.body ? focusChoice : null);
     } else {
       renderPlayers();
     }
@@ -558,7 +575,7 @@ function requestScore(player, focusChoice) {
   worker.postMessage({ deck: [...deck.values()], ...player.selection, editedChoices: player.editedChoices });
 }
 
-function renderSettlement(focusChoice = null) {
+function render(focusChoice = null) {
   const player = activePlayer;
   const { selectionFinished, editHistory, editedChoices, result, scoreError } = player;
   const previousEditor = byId("decision-editor");
@@ -577,7 +594,10 @@ function renderSettlement(focusChoice = null) {
   byId("total").textContent = "—";
   settlement.replaceChildren();
   settlementFooter.replaceChildren();
-  renderZones(selectionFinished ? result?.rows : undefined);
+  const rows = selectionFinished && result?.status === "scored" ? result.rows : [];
+  const scores = new Map(rows.map((row) => [row.number, row]));
+  renderLibrary(scores);
+  renderZones(scores);
   renderPlayers();
   if (!selectionFinished) return;
 
@@ -609,7 +629,7 @@ function editChoice(result, id, key) {
   player.editedChoices.set(id, key);
   invalidateScore(player);
   saveGame();
-  renderSettlement(id);
+  render(id);
 }
 
 function renderDecisionEditor(result, focusChoice) {
@@ -617,7 +637,7 @@ function renderDecisionEditor(result, focusChoice) {
   const { editedChoices, editHistory, editorOpen } = player;
   const pending = result.status === "choice" ? result.choice : null;
   const choices = pending ? [...result.choices, pending] : result.choices;
-  if (!choices.length && editedChoices === null) return;
+  if (!choices.length) return;
 
   const activeChoice = pending?.id ?? focusChoice;
   const editor = element("details", "decision-editor");
@@ -636,7 +656,7 @@ function renderDecisionEditor(result, focusChoice) {
       player.editedChoices = null;
       invalidateScore(player);
       saveGame();
-      renderSettlement();
+      render();
     }));
   }
   editor.append(toolbar);
@@ -691,11 +711,6 @@ function showSettlement(result, focusChoice) {
   renderDecisionEditor(result, focusChoice);
 }
 
-function render() {
-  renderLibrary();
-  renderSettlement();
-}
-
 function resetSelections(targets, message) {
   clearDrag();
   for (const player of targets) {
@@ -726,7 +741,6 @@ function toggleLibrary() {
   renderLibraryDisclosure();
   if (libraryCollapsed) scorePanel.scrollTop = 0;
 }
-libraryToggle.addEventListener("click", toggleLibrary);
 viewSelection.addEventListener("click", toggleLibrary);
 byId("undo-selection").addEventListener("click", undoSelection);
 byId("mobile-undo").addEventListener("click", undoSelection);
@@ -741,7 +755,7 @@ function finishSelection() {
   byId("selection-status").textContent = "";
   scorePanel.scrollTop = 0;
   saveGame();
-  renderSettlement();
+  render();
   byId("resume-selection").focus({ preventScroll: true });
 }
 byId("finish-selection").addEventListener("click", finishSelection);
@@ -752,7 +766,7 @@ byId("resume-selection").addEventListener("click", () => {
   activePlayer.selectionFinished = false;
   libraryCollapsed = false;
   saveGame();
-  renderSettlement();
+  render();
   if (canceled) {
     const feedback = byId("selection-status");
     feedback.className = "sr-only";
@@ -787,7 +801,7 @@ byId("undo").addEventListener("click", () => {
   activePlayer.editedChoices = editHistory.pop();
   invalidateScore(activePlayer);
   saveGame();
-  renderSettlement();
+  render();
 });
 function confirmReset(targets, label) {
   const dialog = byId("reset-dialog");

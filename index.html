@@ -43,7 +43,6 @@
         <h2 id="library-title"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>牌库</h2>
         <span id="library-count" class="secondary"></span>
         <button id="undo-selection" class="plain" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#undo-arrow"/></svg>撤销选牌</button>
-        <button id="library-toggle" class="plain library-toggle" type="button" aria-controls="library-content" aria-expanded="true">查看已选</button>
       </div>
       <div id="library-content">
         <div class="filters">
@@ -90,6 +89,7 @@
     <div id="mobile-actions" class="mobile-actions">
       <button id="mobile-undo" class="plain" type="button" aria-label="撤销选牌" disabled><svg class="icon" aria-hidden="true"><use href="#undo-arrow"/></svg>撤销</button>
       <button id="view-selection" type="button" aria-controls="score-panel">
+        <span id="view-label">查看已选</span>
         <span id="zone-summary" aria-live="polite"><span>手牌 <b id="mobile-hand">0 / 7</b></span><span>冥界 <b id="mobile-afterlife">0</b></span></span>
         <span id="back-to-library" hidden>返回牌库</span>
       </button>
