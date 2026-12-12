@@ -58,9 +58,7 @@
     <section id="score-panel" class="panel settlement" aria-labelledby="settlement-title">
       <div class="panel-heading">
         <h2 id="settlement-title"><svg class="icon" aria-hidden="true"><use href="#ledger"/></svg><span id="settlement-label">已选牌</span></h2>
-        <div id="score-badge" class="score-badge" aria-live="polite" hidden>
-          <span id="score-mode"></span>总分 <strong id="total">—</strong>
-        </div>
+        <span id="score-mode" hidden></span>
         <div class="settlement-actions">
           <button id="resume-selection" class="plain" type="button" hidden>返回选牌</button>
           <button id="undo" class="plain" type="button" hidden>撤销上一步</button>
@@ -68,23 +66,31 @@
           <button id="finish-selection" class="finish-selection" type="button" disabled>完成选牌<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
-      <div id="settlement"></div>
-      <p id="selection-status" class="sr-only" role="status"></p>
-      <section class="score-zone" data-drop-zone="hand" aria-labelledby="hand-title">
-        <h3 id="hand-title" class="zone-heading"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>手牌 <span id="hand-count" class="counter">0 / 7</span></h3>
-        <div id="hand-columns" class="score-head" hidden>
-          <span>卡牌</span><span>基础</span><span>效果</span><span>冥界</span><span>得分</span>
-        </div>
-        <ul id="hand" class="score-rows" aria-label="手牌计分"></ul>
-      </section>
-      <section class="score-zone score-zone-afterlife" data-drop-zone="afterlife" aria-labelledby="afterlife-title">
-        <h3 id="afterlife-title" class="zone-heading"><svg class="icon" aria-hidden="true"><use href="#underworld"/></svg>冥界 <span id="afterlife-count" class="counter">0</span></h3>
-        <div id="afterlife-columns" class="score-head" hidden>
-          <span>卡牌</span><span>基础</span><span>效果</span><span>冥界</span><span>得分</span>
-        </div>
-        <ul id="afterlife" class="score-rows" aria-label="冥界计分"></ul>
-      </section>
-      <div id="settlement-footer"></div>
+      <div id="score-scroll" role="region" aria-label="卡牌与计分明细" tabindex="0">
+        <div id="settlement"></div>
+        <p id="selection-status" class="sr-only" role="status"></p>
+        <section class="score-zone" data-drop-zone="hand" aria-labelledby="hand-title">
+          <h3 id="hand-title" class="zone-heading"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>手牌 <span id="hand-count" class="counter">0 / 7</span></h3>
+          <div id="hand-columns" class="score-head" hidden>
+            <span>卡牌</span><span>基础</span><span>效果</span><span>冥界</span><span>得分</span>
+          </div>
+          <ul id="hand" class="score-rows" aria-label="手牌计分"></ul>
+        </section>
+        <section class="score-zone score-zone-afterlife" data-drop-zone="afterlife" aria-labelledby="afterlife-title">
+          <h3 id="afterlife-title" class="zone-heading"><svg class="icon" aria-hidden="true"><use href="#underworld"/></svg>冥界 <span id="afterlife-count" class="counter">0</span></h3>
+          <div id="afterlife-columns" class="score-head" hidden>
+            <span>卡牌</span><span>基础</span><span>效果</span><span>冥界</span><span>得分</span>
+          </div>
+          <ul id="afterlife" class="score-rows" aria-label="冥界计分"></ul>
+        </section>
+      </div>
+      <div id="settlement-footer" class="sheet-total" aria-live="polite" aria-atomic="true" hidden>
+        <span class="summary-title">计分汇总</span>
+        <span><small>基础分</small><span id="base-total"></span></span>
+        <span><small>效果分</small><span id="effect-total"></span></span>
+        <span><small>冥界扣分</small><span id="afterlife-total"></span></span>
+        <span><small>总分</small><strong id="total"></strong></span>
+      </div>
     </section>
     <div id="mobile-actions" class="mobile-actions">
       <button id="mobile-undo" class="plain" type="button" aria-label="撤销选牌" disabled><svg class="icon" aria-hidden="true"><use href="#undo-arrow"/></svg>撤销</button>

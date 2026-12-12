@@ -5,6 +5,7 @@ const library = byId("library");
 const libraryPanel = library.closest(".library");
 const viewSelection = byId("view-selection");
 const scorePanel = byId("score-panel");
+const scoreScroll = byId("score-scroll");
 const mobileLayout = window.matchMedia("(max-width: 760px), (max-width: 960px) and (max-height: 540px)");
 const playerList = byId("player-list");
 const settlement = byId("settlement");
@@ -270,7 +271,7 @@ function selectPlayer(player) {
   clearDrag();
   activePlayer = player;
   libraryCollapsed = false;
-  scorePanel.scrollTop = 0;
+  scoreScroll.scrollTop = 0;
   saveGame();
   settlement.replaceChildren();
   byId("hand").replaceChildren();
@@ -524,19 +525,11 @@ function scoreRow(card, zone, result) {
 }
 
 function renderTotal(result) {
-  const total = element("div", "sheet-total");
-  total.append(element("span", "", "总分"));
-  for (const [title, value] of [
-    ["基础分合计", String(result.baseTotal)],
-    ["奖励与惩罚", signed(result.cardsTotal - result.baseTotal)],
-    ["冥界扣分", signed(result.afterlifePenalty)],
-  ]) {
-    const amount = element("span", "numeric", value);
-    amount.setAttribute("aria-label", `${title} ${value}`);
-    total.append(amount);
-  }
-  total.append(element("strong", "numeric", String(result.total)));
-  settlementFooter.append(total);
+  byId("base-total").textContent = result.baseTotal;
+  byId("effect-total").textContent = signed(result.cardsTotal - result.baseTotal);
+  byId("afterlife-total").textContent = signed(result.afterlifePenalty);
+  byId("total").textContent = result.total;
+  settlementFooter.hidden = false;
 }
 
 function invalidateScore(player) {
@@ -589,10 +582,9 @@ function render(focusChoice = null) {
   resume.textContent = selectionFinished && !result && !scoreError ? "取消结算" : "返回选牌";
   byId("reset").disabled = !hasSelection;
   byId("undo").hidden = !selectionFinished || !editHistory.length;
-  byId("score-badge").hidden = true;
-  byId("total").textContent = "—";
+  byId("score-mode").hidden = true;
+  settlementFooter.hidden = true;
   settlement.replaceChildren();
-  settlementFooter.replaceChildren();
   const rows = selectionFinished && result?.status === "scored" ? result.rows : [];
   const scores = new Map(rows.map((row) => [row.number, row]));
   renderLibrary(scores);
@@ -695,13 +687,12 @@ function renderDecisionEditor(result, focusChoice) {
 }
 
 function showSettlement(result, focusChoice) {
-  byId("total").textContent = result.status === "scored" ? String(result.total) : "—";
   if (result.status === "scored") {
     const manual = activePlayer.editedChoices !== null;
     byId("score-mode").textContent = manual ? "手动方案" : "自动最高分";
     byId("score-mode").classList.toggle("manual", manual);
     renderTotal(result);
-    byId("score-badge").hidden = false;
+    byId("score-mode").hidden = false;
   } else {
     const status = element("p", "selection-error", "手动方案还有待选项，请补选或恢复最高分。");
     status.setAttribute("role", "status");
@@ -738,7 +729,7 @@ byId("search").addEventListener("keydown", (event) => {
 function toggleLibrary() {
   libraryCollapsed = !libraryCollapsed;
   renderLibraryDisclosure();
-  if (libraryCollapsed) scorePanel.scrollTop = 0;
+  if (libraryCollapsed) scoreScroll.scrollTop = 0;
 }
 viewSelection.addEventListener("click", toggleLibrary);
 byId("undo-selection").addEventListener("click", undoSelection);
@@ -752,7 +743,7 @@ function finishSelection() {
   activePlayer.scoreError = null;
   byId("selection-status").className = "sr-only";
   byId("selection-status").textContent = "";
-  scorePanel.scrollTop = 0;
+  scoreScroll.scrollTop = 0;
   saveGame();
   render();
   byId("resume-selection").focus({ preventScroll: true });
@@ -764,6 +755,7 @@ byId("resume-selection").addEventListener("click", () => {
   if (canceled) invalidateScore(activePlayer);
   activePlayer.selectionFinished = false;
   libraryCollapsed = false;
+  scoreScroll.scrollTop = 0;
   saveGame();
   render();
   if (canceled) {
