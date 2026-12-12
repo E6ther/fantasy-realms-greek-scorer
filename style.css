@@ -150,6 +150,7 @@ h2 .icon { color: var(--blue); }
 .plain:disabled { color: #8a8e96; }
 .reset-players { padding-inline: 4px; }
 .library-toggle, .mobile-actions { display: none; }
+#undo-selection { margin-inline-start: auto; }
 @media (min-width: 761px) and (min-height: 580px) {
   .library { position: sticky; top: 12px; }
 }
@@ -257,8 +258,17 @@ h2 .icon { color: var(--blue); }
 }
 .finish-selection:not(:disabled):hover, #resume-selection:hover { background: #1b406d; }
 .finish-selection:disabled { background: #e6ebf0; color: #667485; }
-.score-badge { color: var(--blue); font-size: .9rem; white-space: nowrap; }
+.score-badge { display: flex; align-items: center; gap: 5px; color: var(--blue); font-size: .9rem; white-space: nowrap; }
 .score-badge strong { font-size: 1.55rem; font-variant-numeric: tabular-nums; }
+#score-mode {
+  margin-right: 4px;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--hand-surface);
+  font-size: .78rem;
+  font-weight: 650;
+}
+#score-mode.manual { background: #fff0cd; color: #794b08; }
 #reset-dialog {
   width: min(360px, 90vw);
   border: 0;
@@ -397,7 +407,18 @@ details[open] .score-name::before { transform: rotate(90deg); }
 .afterlife-deduction { color: #764647; }
 .card-breakdown { padding: 0 18px 10px 31px; line-height: 1.55; font-size: .83rem; }
 .detail-tags { color: var(--muted); margin-bottom: 6px; --tag-icon-size: 17px; }
-.adjustment { color: var(--blue); }
+.adjustment {
+  margin-bottom: 8px;
+  border-radius: 8px;
+  padding: 8px 11px;
+  background: #eff4fa;
+  color: var(--blue);
+}
+.adjustment.deduction { color: var(--danger); background: #fbefea; }
+.adjustment-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.adjustment-heading strong { margin-inline-start: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.adjustment-source { margin-top: 3px; color: #48586c; overflow-wrap: anywhere; }
+.adjustment-source span { margin-inline-end: 9px; font-weight: 600; }
 .cleared-effect { color: #6d4a75; }
 .card-rule { color: var(--muted); }
 .card-breakdown p + p { margin-top: 4px; }
@@ -410,13 +431,24 @@ details[open] .score-name::before { transform: rotate(90deg); }
   border-radius: 0 0 13px 13px;
 }
 .sheet-total strong { font-size: 1.16rem; }
+.decision-controls { position: relative; }
+.decision-controls .restore-best {
+  position: absolute;
+  top: 3px;
+  right: var(--score-inset);
+  padding-inline: 8px;
+  font-size: .82rem;
+  min-height: 42px;
+}
 .decision-editor {
   border-top: 1px solid var(--line);
-  padding: 10px var(--score-inset);
+  padding: 0 var(--score-inset);
   color: var(--muted);
   font-size: .82rem;
 }
-.decision-editor > summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+.decision-editor > summary { cursor: pointer; color: var(--blue); font-weight: 700; line-height: 46px; }
+.decision-editor[open] { padding-bottom: 12px; }
+.decision-editor:has(+ .restore-best) > summary { margin-inline-end: 100px; }
 .decision-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; margin-top: 9px; }
 .decision-note { font-size: .79rem; line-height: 1.45; }
 .decision-choice { margin-top: 8px; border: 1px solid var(--line); border-radius: 6px; background: #faf7ef; }
@@ -566,7 +598,7 @@ details[open] .score-name::before { transform: rotate(90deg); }
   .card-summary { min-height: 56px; }
   .score-name strong { font-size: .96rem; }
   .card-breakdown { padding: 0 12px 12px; font-size: .88rem; }
-  .decision-editor > summary { padding-block: 6px; font-size: .9rem; }
+  .decision-editor > summary { font-size: .9rem; }
   .mobile-actions {
     display: flex;
     align-items: center;
@@ -595,7 +627,9 @@ details[open] .score-name::before { transform: rotate(90deg); }
   #zone-summary { display: flex; gap: 12px; }
   #zone-summary span + span { padding-left: 12px; border-left: 1px solid var(--line); color: var(--afterlife-ink); }
   #zone-summary b { font-size: 1.05em; font-variant-numeric: tabular-nums; }
-  #mobile-finish { min-width: 37%; font-size: .96rem; }
+  #mobile-undo { flex-direction: column; padding: 0; gap: 1px; min-width: 44px; font-size: .72rem; }
+  #mobile-undo .icon { width: 19px; height: 19px; }
+  #mobile-finish { min-width: 32%; font-size: .94rem; }
 }
 @media (max-width: 520px) {
   .score-head { display: none; }
@@ -625,6 +659,8 @@ details[open] .score-name::before { transform: rotate(90deg); }
   .player-select { font-size: .67rem; }
   .reset-players { width: 30px; }
   #view-selection, #mobile-finish { font-size: .8rem; gap: 6px; }
+  #mobile-finish .icon { display: none; }
+  #score-mode { margin-right: 0; padding: 3px 5px; font-size: .72rem; }
   #zone-summary { gap: 6px; }
   #zone-summary span + span { padding-left: 6px; }
   .score-row:not(.card-preview) .card-summary { gap: 4px 2px; }

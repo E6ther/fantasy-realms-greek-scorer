@@ -10,6 +10,48 @@ const automaticScore = (hand, afterlife = [], decisions = []) =>
   scoreGameWithAutomaticPenalties(deck, { hand, afterlife, decisions });
 const row = (result, number) => result.rows.find((card) => card.number === number);
 
+test("score details count final tags and keep the matching cards for each reward", () => {
+  const result = score([4, 23, 16, 2], [], ["23:战士"]);
+  const [helen] = row(result, 23).adjustments;
+  assert.deepEqual(helen.factors, [4, 10]);
+  assert.deepEqual(helen.sources[0].numbers, [4, 23, 16, 2]);
+  assert.equal(helen.amount, 40);
+  assert.deepEqual(row(result, 2).adjustments[0].sources[0].numbers, [4, 23, 16]);
+  const cleared = score([21, 23, 16, 2]);
+  assert.deepEqual(row(cleared, 23).adjustments, []);
+  assert.deepEqual(row(cleared, 2).adjustments, []);
+});
+
+test("score details explain products, pairs, excess cards and copied base values", () => {
+  const result = score([36, 14, 10, 17, 20, 30, 35], [38], ["38"]);
+  const [argo] = row(result, 36).adjustments;
+  assert.deepEqual(argo.factors, [2, 3, 5]);
+  assert.deepEqual(argo.sources.map(({ numbers }) => numbers), [[36, 14], [17, 20, 30]]);
+  assert.deepEqual(row(result, 10).adjustments[0].factors, [1, 12]);
+  assert.deepEqual(row(result, 35).adjustments.map(({ factors }) => factors), [[1, -5], [2, -5]]);
+  assert.deepEqual(row(result, 30).adjustments[0].sources[0].numbers, [38]);
+  const [pair] = row(score([13], [38]), 13).adjustments;
+  assert.deepEqual(pair.sources.map(({ numbers }) => numbers), [[38], [38]]);
+  assert.deepEqual(pair.factors, [1, 6]);
+});
+
+test("fixed rewards show their prerequisites and never multiply overlapping matches", () => {
+  const result = score([70, 54, 14, 16, 4], [], ["skip"]);
+  const [quest] = row(result, 70).adjustments;
+  assert.equal(quest.amount, 28);
+  assert.deepEqual(quest.sources.map(({ numbers }) => numbers), [[16], [14, 4], [54], [54]]);
+  assert.equal(row(result, 16).adjustments[0].amount, 5);
+  assert.deepEqual(row(result, 16).adjustments[0].sources[0].numbers, [54, 14, 4]);
+});
+
+test("a redundant tag effect is skipped without hiding a later legal addition", () => {
+  const result = scoreGameAutomatically(deck, { hand: [45, 20, 66, 1] });
+  assert.deepEqual(result.choices.map(({ sourceNumber, selected }) => [sourceNumber, selected]),
+    [[66, "20:艺术"]]);
+  assert.deepEqual(row(result, 20).tags, ["敏捷", "艺术"]);
+  assert.deepEqual(row(result, 1).adjustments[0].sources[0].numbers, [20]);
+});
+
 test("reproduces the rulebook example's per-card scores and adds them correctly", () => {
   const hand = [10, 19, 25, 30, 58, 70, 42];
   const afterlife = [43, 54];

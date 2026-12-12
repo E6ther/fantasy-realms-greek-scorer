@@ -14,6 +14,7 @@
     <symbol id="cards" viewBox="0 0 24 24"><path d="m10 3 10 3a2 2 0 0 1 1.4 2.5l-3.5 12A2 2 0 0 1 15.4 22l-10-3a2 2 0 0 1-1.3-2.5l3.5-12A2 2 0 0 1 10 3Zm-5 1H3a1 1 0 0 0-1 1v9"/><path d="m14 9 1 4-3 2-1-4Z"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
     <symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="undo-arrow" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11a7 7 0 0 1 7 7v2"/></symbol>
     <symbol id="ledger" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/></symbol>
     <symbol id="underworld" viewBox="0 0 24 24"><path d="M2 21h20M4 21V11a8 8 0 0 1 16 0v10M8 21V11a4 4 0 0 1 8 0v10M2 12h6m8 0h6"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -41,6 +42,7 @@
       <div class="panel-heading library-heading">
         <h2 id="library-title"><svg class="icon" aria-hidden="true"><use href="#cards"/></svg>牌库</h2>
         <span id="library-count" class="secondary"></span>
+        <button id="undo-selection" class="plain" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#undo-arrow"/></svg>撤销选牌</button>
         <button id="library-toggle" class="plain library-toggle" type="button" aria-controls="library-content" aria-expanded="true">查看已选</button>
       </div>
       <div id="library-content">
@@ -58,7 +60,7 @@
       <div class="panel-heading">
         <h2 id="settlement-title"><svg class="icon" aria-hidden="true"><use href="#ledger"/></svg><span id="settlement-label">已选牌</span></h2>
         <div id="score-badge" class="score-badge" aria-live="polite" hidden>
-          总分 <strong id="total">—</strong>
+          <span id="score-mode"></span>总分 <strong id="total">—</strong>
         </div>
         <div class="settlement-actions">
           <button id="resume-selection" class="plain" type="button" hidden>返回选牌</button>
@@ -86,6 +88,7 @@
       <div id="settlement-footer"></div>
     </section>
     <div id="mobile-actions" class="mobile-actions">
+      <button id="mobile-undo" class="plain" type="button" aria-label="撤销选牌" disabled><svg class="icon" aria-hidden="true"><use href="#undo-arrow"/></svg>撤销</button>
       <button id="view-selection" type="button" aria-controls="score-panel">
         <span id="zone-summary" aria-live="polite"><span>手牌 <b id="mobile-hand">0 / 7</b></span><span>冥界 <b id="mobile-afterlife">0</b></span></span>
         <span id="back-to-library" hidden>返回牌库</span>

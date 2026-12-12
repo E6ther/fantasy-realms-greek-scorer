@@ -13,6 +13,7 @@ const settlementFooter = byId("settlement-footer");
 const zones = { hand: "手牌", afterlife: "冥界" };
 const dropZones = document.querySelectorAll("[data-drop-zone]");
 const handLimit = 7;
+const selectionHistoryLimit = 100;
 const gameStorageKey = "fantasy-realms-greek-legends.game.v1";
 const categoryIcons = {
   神明: "gods",
@@ -33,6 +34,7 @@ function createPlayer(number) {
   return {
     number,
     selection: { hand: [], afterlife: [] },
+    selectionHistory: [],
     selectionFinished: false,
     editedChoices: null,
     editHistory: [],
@@ -147,7 +149,7 @@ function changeSelection(number, target) {
   if (previous === target) return false;
   const card = deck.get(number);
   const feedback = byId("selection-status");
-  const { selection, editHistory } = activePlayer;
+  const { selection, selectionHistory, editHistory } = activePlayer;
   if (target === "hand" && selection.hand.length >= handLimit) {
     feedback.className = "selection-error";
     feedback.textContent = "手牌已满，请先把一张手牌移入冥界或移除。";
@@ -155,6 +157,12 @@ function changeSelection(number, target) {
     return false;
   }
   if (mobileLayout.matches && activePlayer.selectionFinished) libraryCollapsed = true;
+  selectionHistory.push({
+    number,
+    selection: { hand: [...selection.hand], afterlife: [...selection.afterlife] },
+    editedChoices: activePlayer.editedChoices,
+  });
+  if (selectionHistory.length > selectionHistoryLimit) selectionHistory.shift();
   if (previous) selection[previous].splice(selection[previous].indexOf(number), 1);
   if (target) selection[target].push(number);
   activePlayer.selectionFinished = false;
@@ -170,6 +178,24 @@ function changeSelection(number, target) {
   feedback.className = "sr-only";
   feedback.textContent = `${status}${duplicate ? `${duplicate}这张牌。` : ""}`;
   return true;
+}
+
+function undoSelection() {
+  const player = activePlayer;
+  if (player.selectionFinished || !player.selectionHistory.length) return;
+  clearDrag();
+  const previous = player.selectionHistory.pop();
+  // Removing the last card clears the manual choices. Undo restores them too.
+  if (!hasSelectedCards(player)) player.editedChoices = previous.editedChoices;
+  player.selection = previous.selection;
+  if (!hasSelectedCards(player)) player.editedChoices = null;
+  player.editHistory.length = 0;
+  invalidateScore(player);
+  saveGame();
+  const feedback = byId("selection-status");
+  feedback.className = "sr-only";
+  feedback.textContent = `已撤销对${deck.get(previous.number).name}的操作。`;
+  render();
 }
 
 function clearDrag() {
@@ -341,6 +367,12 @@ function renderLibraryDisclosure() {
   viewSelection.setAttribute("aria-label", browsing
     ? `查看已选牌，手牌 ${selection.hand.length} 张，冥界 ${selection.afterlife.length} 张` : "返回牌库");
   byId("mobile-finish").disabled = !hasSelectedCards(activePlayer);
+  const last = activePlayer.selectionHistory.at(-1);
+  byId("undo-selection").hidden = mobile || selectionFinished;
+  for (const control of [byId("undo-selection"), byId("mobile-undo")]) {
+    control.disabled = !last;
+    control.title = last ? `撤销对${deck.get(last.number).name}的操作` : "暂无可撤销的选牌";
+  }
   if (mobile && !selectionFinished && ((browsing && scorePanel.contains(focused)) ||
     (!browsing && libraryContent.contains(focused)))) {
     viewSelection.focus({ preventScroll: true });
@@ -390,6 +422,23 @@ function renderZones(rows = []) {
 
 const signed = (number) => number > 0 ? `+${number}` : number < 0 ? `−${-number}` : "0";
 
+function adjustmentDetail({ label, amount, factors, sources }) {
+  const detail = element("div", amount < 0 ? "adjustment deduction" : "adjustment");
+  const formula = factors.map((n) => n < 0 ? `(${signed(n)})` : String(n)).join(" × ");
+  const heading = element("div", "adjustment-heading");
+  heading.append(element("span", "", label),
+    element("strong", "", `${formula ? `${formula} = ` : ""}${signed(amount)} 分`));
+  detail.append(heading);
+  for (const source of sources) {
+    const names = source.numbers.map((number) => deck.get(number).name).join("、");
+    const group = element("p", "adjustment-source");
+    if (source.label) group.append(element("span", "", `${source.label} · ${source.numbers.length} 张`));
+    if (names) group.append(names);
+    detail.append(group);
+  }
+  return detail;
+}
+
 function scoreRow(card, zone, result) {
   const { number, name, category: suit } = card;
   const { selectionFinished } = activePlayer;
@@ -419,8 +468,9 @@ function scoreRow(card, zone, result) {
     label.append(element("small", "", `基础 ${card.baseScore} 分`));
   }
   const breakdown = element("div", "card-breakdown");
-  for (const adjustment of adjustments) {
-    breakdown.append(element("p", "adjustment", `${adjustment.label} ${signed(adjustment.amount)} 分`));
+  for (const adjustment of adjustments) breakdown.append(adjustmentDetail(adjustment));
+  if (result?.afterlifePenalty) {
+    breakdown.append(element("p", "afterlife-deduction", `冥界扣分 ${signed(result.afterlifePenalty)} 分`));
   }
   if (result?.bonusClearedBy != null) {
     const cleared = [];
@@ -581,12 +631,14 @@ function renderDecisionEditor(result, focusChoice) {
   editor.id = "decision-editor";
   editor.open = editorOpen || Boolean(activeChoice);
   editor.append(element("summary", "", "编辑结算选择"));
+  const controls = element("div", "decision-controls");
+  controls.append(editor);
   const toolbar = element("div", "decision-toolbar");
   toolbar.append(element("p", "decision-note", editedChoices === null ?
     "当前采用最高分方案。点开任一步可以改选。" :
     "按你选的方案计分，其他仍有效的选择会保留。"));
   if (editedChoices !== null) {
-    toolbar.append(button("恢复最高分", "plain", () => {
+    controls.append(button("恢复最高分", "plain restore-best", () => {
       editHistory.push(editedChoices);
       player.editedChoices = null;
       invalidateScore(player);
@@ -626,17 +678,20 @@ function renderDecisionEditor(result, focusChoice) {
     decision.append(summary, buttons);
     editor.append(decision);
   }
-  settlement.append(editor);
+  settlement.append(controls);
   focusTarget?.focus();
 }
 
 function showSettlement(result, focusChoice) {
   byId("total").textContent = result.status === "scored" ? String(result.total) : "—";
   if (result.status === "scored") {
+    const manual = activePlayer.editedChoices !== null;
+    byId("score-mode").textContent = manual ? "手动方案" : "自动最高分";
+    byId("score-mode").classList.toggle("manual", manual);
     renderTotal(result);
     byId("score-badge").hidden = false;
   } else {
-    const status = element("p", "selection-error", "还有结算选项需要你选择。");
+    const status = element("p", "selection-error", "手动方案还有待选项，请补选或恢复最高分。");
     status.setAttribute("role", "status");
     settlement.append(status);
   }
@@ -653,6 +708,7 @@ function resetSelections(targets, message) {
   for (const player of targets) {
     player.selection.hand.length = 0;
     player.selection.afterlife.length = 0;
+    player.selectionHistory.length = 0;
     player.selectionFinished = false;
     player.editedChoices = null;
     player.editHistory.length = 0;
@@ -679,6 +735,8 @@ function toggleLibrary() {
 }
 libraryToggle.addEventListener("click", toggleLibrary);
 viewSelection.addEventListener("click", toggleLibrary);
+byId("undo-selection").addEventListener("click", undoSelection);
+byId("mobile-undo").addEventListener("click", undoSelection);
 mobileLayout.addEventListener("change", () => {
   renderLibraryDisclosure();
   renderPlayers();

@@ -1,4 +1,4 @@
-import { banishmentAlwaysCostsPoints, scoreCards } from "./points.mjs";
+import { banishmentAlwaysCostsPoints, scoreCards, scoreTotal } from "./points.mjs";
 
 export const categories = ["神明", "英雄", "物品", "地区", "怪物", "任务"];
 export const tags = ["神圣", "水生", "植物", "艺术", "聪慧", "睿智", "战士", "魔法", "君主", "敏捷", "强壮", "友善", "敌对"];
@@ -190,11 +190,13 @@ function tagEffects(state) {
     number,
     active: () => {
       const card = state.byNumber.get(number);
-      return Boolean(card && card.bonusClearedBy === null && tagCandidates(state, card).length);
+      return Boolean(card && card.bonusClearedBy === null);
     },
     *resolve(phase) {
       const source = state.byNumber.get(number);
+      // Tag effects resolve in fixed order, so only build options for the current source.
       const candidates = tagCandidates(state, source);
+      if (!candidates.length) return;
       const key = yield* choose(phase, `${source.name}要给哪位英雄添加标签？`,
         candidates.map(({ key, hero, added }) => ({ ...cardOption(hero), key, tags: added })),
         { skipLabel: "跳过此奖励", sourceNumber: source.number });
@@ -312,6 +314,9 @@ function* settle(state) {
   yield* inPhase(state, tagPhase, tagEffects(state));
   yield* inPhase(state, banishmentPhase, endgameEffects(state));
   yield* scoringTargets(state);
+}
+
+function scoredResult(state) {
   const rows = scoreCards(state.cards, state.targets);
   return {
     status: "scored",
@@ -340,7 +345,7 @@ function replay(catalog, hand, afterlife, decisions) {
 }
 
 function visibleResult({ state, step }) {
-  return step.done ? step.value : { status: "choice", choice: step.value, events: state.events };
+  return step.done ? scoredResult(state) : { status: "choice", choice: step.value, events: state.events };
 }
 
 export function scoreGame(deck, { hand = [], afterlife = [], decisions = [] } = {}) {
@@ -391,7 +396,7 @@ function findBestContinuation(path, cursor, search) {
   const { catalog, hand, afterlife, cache, banishmentCostsPoints } = search;
   if (step.done) {
     return {
-      total: step.value.total,
+      total: scoreTotal(state.cards, state.targets),
       clears: state.bonusClearsUsed,
       living: state.cards.filter(isLivingHero).length,
       handSize: state.cards.filter(inHand).length,
@@ -457,7 +462,7 @@ export function scoreGameAutomatically(deck, { hand = [], afterlife = [], decisi
     path.push(selected);
   }
   if (path.length < decisions.length) throw new Error(`这个结算选择已失效：${decisions[path.length]}。`);
-  return { ...cursor.step.value, choices };
+  return { ...scoredResult(cursor.state), choices };
 }
 
 function identifyChoice(choice, occurrences) {
@@ -480,5 +485,5 @@ export function scoreGameWithEditedChoices(deck, { hand = [], afterlife = [], ch
     takeDecision(cursor, selected);
     applied.push({ ...choice, selected });
   }
-  return { ...cursor.step.value, choices: applied };
+  return { ...scoredResult(cursor.state), choices: applied };
 }
